@@ -16,7 +16,7 @@ The record is three files and two folders. Every change touches them; a change t
 
 **An entry**: a checkbox bullet (`- [ ]` / `- [x]`) or, for a finished job, an `###` heading whose title carries the topic, the date, the requester's words in quotes when there were any, and the status. Sub-bullets in a fixed order: what was wrong or asked → what changed (where, which breakpoints and variants) → the checks (branch preview, read back, re-read on main, test counts) → the backup path → follow-ups split between the owner and Claude.
 
-**Status vocabulary, in order**: "built on the Framer branch <name>" → "checked on a branch preview" → "merged to main" / "re-read on main" / "the branch is gone" → "done; live after the next publish" → "live since the owner's publish of <date>, checked on the live site" → "confirmed live (<date>)". Never "published" by Claude.
+**Status vocabulary, in order**: "built on the Framer branch <name>" → "checked on a branch preview" → "ready for the owner to merge" → "merged to main" / "re-read on main" / "the branch is gone" → "done; live after the next publish" → "live since the owner's publish of <date>, checked on the live site" → "confirmed live (<date>)". Never "merged" or "published" by Claude.
 
 **Closing an item**: tick it and prefix the outcome in bold with the date and the owner's quoted words: "**Done (7 Oct, the owner: yes).**", "**Kept (the owner, 7 Oct).**", "**Reverted (8 Oct, …).**", "**Dropped (10 Oct).**". Strike the old question. Keep the newest state first inside an entry; mark older notes "(superseded)".
 

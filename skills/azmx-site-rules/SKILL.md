@@ -10,12 +10,11 @@ These rules come from the site's owner and were set during the build. They outra
 
 ## 1. Publishing and the record
 
-- **Publishing is the owner's.** Prepare, merge to main, verify, record. Never publish the live site. (A hook enforces this; the rule exists so the plan never includes it.)
+- **Publishing is the owner's.** Prepare, preview, verify, record. Never publish the live site. (A hook enforces this; the rule exists so the plan never includes it.)
 - **Back up before writing.** Serialize the nodes that will change to the backups folder as JSON before the first write. Name the file after the change and the date.
-- **Finished work goes on main.** Write on a branch, read it back there, merge to main, confirm the branch is gone, re-read on main.
-- **Proof-of-concept branches are the exception:** build and preview only; the owner merges those himself.
+- **Merging is the owner's.** Never call `mergeBranch`, on any branch, and don't ask the owner to approve a merge. Write on a branch, read it back there, build the branch preview, send him the link, then stop. After he merges, re-read on main in a new run if he asks for a check.
 - **Re-read live state before editing.** The owner edits in Framer directly. Keep his wording and layout changes. Never revert them to an older version without his direct yes.
-- **Record everything** in the review log (what, why, evidence) and the task list (status). "Done" means merged to main and recorded; "live" means confirmed on the live site after his publish.
+- **Record everything** in the review log (what, why, evidence) and the task list (status). "Done" means built on a branch, checked on its preview and recorded; "live" means confirmed on the live site after his publish.
 
 ## 2. What stays
 

@@ -8,7 +8,7 @@
 | `applyChanges` reports "target does not exist" | The session has not read that node or variable yet. | Serialize the page or the nodes in the same run, then write. |
 | `applyChanges` returned without throwing but nothing changed | The result carried `errors`. | Check `result.errors` after every call. |
 | A stopped tool call, but the change appeared anyway | A long `exec` kept running after the stop. | Re-read the branch and the nodes before assuming nothing changed. |
-| A write on main produced a branch with a random name | Auto-branching. | Rename it after the task; merge to main when done. |
+| A write on main produced a branch with a random name | Auto-branching. | Rename it after the task; the owner merges it when it is done. |
 | A copied node lost its phone layout | `DUPE` keeps desktop, small desktop and tablet, not phone overrides. | Reapply the phone overrides. |
 | An option rule never matches on the live site | The rule was written with case names; the runtime holds case ids. | Rewrite the rule with ids. |
 | A screenshot shows an old state | The screenshot tool cached that address. | Add a throwaway parameter (`&cb=1`). |

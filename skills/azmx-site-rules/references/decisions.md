@@ -13,6 +13,6 @@ Do not reopen these. If a request would undo one, say so and return it as a deci
 | New sections: references and two or three directions first | Build after the owner picks. |
 | Native Framer before code | Explain the native limit first. |
 | The owner's editor edits stand | Never revert them without his direct yes. |
-| Proof-of-concept branches are merged by the owner | Build and preview only. |
+| Every branch is merged by the owner | Build on a branch, preview, send the link, stop. Never merge, never ask for a merge approval. |
 | «المنصة», never «البوابة» | Copy and CMS alike. |
 | Positioning: «شركة سعودية رائدة في الاستشارات الرقمية» / "a leading Saudi digital consultancy" | Never studio, agency or boutique. |

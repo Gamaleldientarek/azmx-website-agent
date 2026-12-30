@@ -42,8 +42,8 @@ Handbook › "Languages" and this plugin's `azmx-site-rules/references/arabic.md
 **Can the agent set the form's destination, the header scroll triggers, or delete a collection?**
 No. These are editor-only; the guide writes the exact editor steps and the owner does them. The list is in `site-guide` and the handbook's "Known issues and limits".
 
-**Who publishes?**
-The owner, from the Framer editor. The plugin prepares, merges to main, verifies and records; a hook blocks any production publish from a session. `/azmx-site:release` writes the pre-publish list.
+**Who merges and publishes?**
+The owner does both, from the Framer editor. The plugin prepares on a branch, builds the preview, verifies and records; a hook blocks any production publish from a session. `/azmx-site:release` writes the pre-publish list.
 
 **How do I check that a change is live?**
 `/azmx-site:check` after the owner publishes: it takes every "live after the next publish" item and confirms it on the live site in both languages, then records "confirmed live".

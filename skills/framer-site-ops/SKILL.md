@@ -1,6 +1,6 @@
 ---
 name: framer-site-ops
-description: This skill should be used whenever a session is about to read or change the AZM X Framer project through the Framer agent: "edit this section", "change the text on the About page", "add a CMS item", "translate", "move the logo strip", "fix the phone layout", "take a backup", "merge the branch", "preview the branch", "screenshot the live page", "update the custom code", or any `npx @framer/agent` call. It holds the safe working method (session, branch, backup, write, read back, merge, record), the exec scripts that do each step, and the gotchas of the agent API on this site. It complements the official Framer skill; it does not repeat the DSL grammar.
+description: This skill should be used whenever a session is about to read or change the AZM X Framer project through the Framer agent: "edit this section", "change the text on the About page", "add a CMS item", "translate", "move the logo strip", "fix the phone layout", "take a backup", "merge the branch" (the owner does it), "preview the branch", "screenshot the live page", "update the custom code", or any `npx @framer/agent` call. It holds the safe working method (session, branch, backup, write, read back, hand over, record), the exec scripts that do each step, and the gotchas of the agent API on this site. It complements the official Framer skill; it does not repeat the DSL grammar.
 version: 0.1.0
 ---
 
@@ -11,19 +11,19 @@ Use the official Framer skill (`~/.claude/skills/framer/`) for the API and the `
 ## The method, every time
 
 1. **Session.** `bash "${CLAUDE_PLUGIN_ROOT}/scripts/framer-session.sh"` prints the session id. Reuse it for every `exec -s <id>` in the conversation.
-2. **Branch, in the same run as the read or write.** `await framer.agent.getActiveBranch()` first, always. Finished work lives on main. A branch left open means someone is mid-task or it is a proof of concept the owner merges himself: find out before touching it. `scripts/branch-status.js` prints both the active branch and the list.
+2. **Branch, in the same run as the read or write.** `await framer.agent.getActiveBranch()` first, always. A branch left open means someone is mid-task or it is waiting for the owner's merge: find out before touching it. `scripts/branch-status.js` prints both the active branch and the list.
 3. **Read live state.** Serialize the nodes now (`framer.agent.serializeNodes({ ids, ancestorPath: true }, { pagePath })`). The owner edits in Framer directly; keep his wording and layout changes.
 4. **Back up.** `scripts/serialize-nodes.js` (canvas) or `scripts/serialize-collection.js` (CMS) prints the raw read as JSON; redirect it into the backups folder: `exec -s <id> -e 'state.settings = { ids: [...], pagePath: "/", note: "…" }'`, then `exec -s <id> < serialize-nodes.js > archive/backups/backup-<what>-before-<change>-<date>.json`. Printing keeps the script independent of the exec sandbox's file access. A collection backup holds the default-language values; the other language lives in Localization.
 5. **Write on a branch.** A canvas write on main creates a branch when auto-branching is on (it has on this project every time; the `getActiveBranch()` check in step 2 is the proof, not the assumption); rename it after the task with `renameBranch`. Small `applyChanges` calls; check `result.errors` after each (it returns errors without throwing).
 6. **Read back on the branch.** Run `serialize-nodes.js` again into a temporary file and compare: `node "${CLAUDE_PLUGIN_ROOT}/scripts/diff-json.mjs" <backup> <readback>`; every differing value must be one the change intended. Check all four breakpoints and both languages. For visuals, `scripts/screenshot.js`; for the real site code, `scripts/branch-preview.js` publishes a **branch preview** (never from main) and prints the URLs to screenshot.
-7. **Merge.** `scripts/merge-to-main.js`: merge, confirm the branch is gone from `getBranches()`, then re-read on main in a new run.
-8. **Record.** Review log entry (what, why, evidence, backup file), task list status. The owner publishes; `/azmx-site:check` confirms it live later.
+7. **Hand over.** Build the preview with `scripts/branch-preview.js`, send the owner the link and stop. **Only the owner merges**, in the editor; never call `mergeBranch`. If he asks for a check after his merge, confirm the branch is gone with `scripts/branch-status.js`, then re-read on main in a new run.
+8. **Record.** Review log entry (what, why, evidence, backup file), task list status. The owner merges and publishes; `/azmx-site:check` confirms it live later.
 
 Run a script with `npx -y @framer/agent@latest exec -s <id> < "${CLAUDE_PLUGIN_ROOT}/skills/framer-site-ops/scripts/<name>.js"`. The scripts that need inputs read them from `state.settings`, set in the same session right before: `exec -s <id> -e 'state.settings = { … }'` (each script's header shows its fields); they refuse to run without it and clear it after reading, so nothing in the installed plugin is edited and a second run cannot reuse the previous ids. The exec sandbox can only write under the current directory, `/tmp` and `os.tmpdir()`, so run from the website repository root and prefer printing to redirecting.
 
 ## Publishing
 
-`framer.agent.publish` has three actions. `{ action: "preview" }` changes nothing: it returns readiness, URLs and a `confirmationHash`. `confirm_publish` publishes; on a branch that is a branch preview, on main it is the live site. `deploy_to_production` deploys to the production domain. **Only the owner publishes the live site.** The plugin's hook blocks `confirm_publish` except inside `scripts/branch-preview.js`, which refuses to run on main, and blocks `deploy_to_production` always. Never plan a publish; plan "merged to main, ready for the owner to publish".
+`framer.agent.publish` has three actions. `{ action: "preview" }` changes nothing: it returns readiness, URLs and a `confirmationHash`. `confirm_publish` publishes; on a branch that is a branch preview, on main it is the live site. `deploy_to_production` deploys to the production domain. **Only the owner publishes the live site.** The plugin's hook blocks `confirm_publish` except inside `scripts/branch-preview.js`, which refuses to run on main, and blocks `deploy_to_production` always. Never plan a merge or a publish; plan "previewed, ready for the owner to merge and publish".
 
 ## Gotchas that cost time on this site
 
@@ -75,7 +75,7 @@ No editor and no browser. Sign in with `FRAMER_API_KEY` (`scripts/framer-auth.sh
 
 ## Additional resources
 
-- **`scripts/`**: `branch-status.js`, `serialize-nodes.js`, `serialize-collection.js`, `branch-preview.js`, `merge-to-main.js`, `screenshot.js`, `publish-info.js` (last publish time, publishes nothing); and `${CLAUDE_PLUGIN_ROOT}/scripts/diff-json.mjs` outside the sandbox.
+- **`scripts/`**: `branch-status.js`, `serialize-nodes.js`, `serialize-collection.js`, `branch-preview.js`, `screenshot.js`, `publish-info.js` (last publish time, publishes nothing); and `${CLAUDE_PLUGIN_ROOT}/scripts/diff-json.mjs` outside the sandbox.
 - **`references/procedures.md`**: longer procedures used on this site (CMS imports in batches, localization passes, custom code slots, component edits, proof-of-concept branches, design directions, site scripts).
 - **`references/api-cheatsheet.md`**: the agent methods this site uses, with signatures and return shapes.
 - **`references/gotchas-from-the-record.md`**: every lesson the review log and task list recorded, by theme.

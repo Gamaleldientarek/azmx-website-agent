@@ -4,7 +4,7 @@ A public plugin for [Claude Code](https://claude.com/claude-code) that turns any
 
 - **Answer anything about the site** from its documentation and record: how a page, list, component, form or script is built, why a list shows what it shows, what the status of a task is, what changed and why. Every answer cites the file.
 - **Guide a person through a change**: the steps in Framer, the editor-only steps the owner must take, what to check, what to record.
-- **Make the change itself** through the official Framer agent, with a Framer API key: backup first, on a branch, read back, merged to main, recorded. It never publishes; the owner publishes.
+- **Make the change itself** through the official Framer agent, with a Framer API key: backup first, on a branch, read back, previewed, recorded. It never merges or publishes; the owner does both.
 - **Route a request**: an organizer reads "I need to…" and names the owner, the steps, the brief and the decisions.
 
 Public engine, private facts: this repository holds procedures, rules and scripts. The website's handbook, task list and review log stay in the private website repository, and the plugin reads them at run time. No key, no identifier of value, no content from the site lives here. See [SECURITY.md](SECURITY.md) and [docs/architecture.md](docs/architecture.md).
@@ -50,7 +50,7 @@ One file at its root, `site-agent.json`: the Framer project id, the site URLs, t
 | `site-guide` | Questions, diagnosis, how-to steps, editor-only steps written out for the owner. |
 | `site-builder` | Canvas changes: pages, sections, layout, components, styles, breakpoints, hover, code, assets. Design directions before a new section. |
 | `site-content` | CMS items and fields, imports, Arabic and English copy, translations, SEO text, alt text, glossary. |
-| `site-reviewer` | Live checks after a publish, audits on every breakpoint and language, second looks before a merge. |
+| `site-reviewer` | Live checks after a publish, audits on every breakpoint and language, second looks before the owner merges. |
 | `site-scribe` | The record: the task list's "Right now" block, review entries, plans, backups, the handbook refresh. |
 
 ## Skills
@@ -58,8 +58,8 @@ One file at its root, `site-agent.json`: the Framer project id, the site URLs, t
 Knowledge that loads itself when a task matches:
 
 - `azmx-site-knowledge`: where every kind of fact lives in the website repository, how to search and cite, how the record is kept, how the handbook is refreshed.
-- `framer-site-ops`: the safe method with the Framer agent (session, branch, backup, write, read back, merge, record), the reusable exec scripts, the API cheat sheet, the procedures used on this site, and every gotcha the record holds.
-- `azmx-site-rules`: the owner's standing rules (publishing is his, template sections stay, dark heroes, no stretching, native first, references before a new section) and the Arabic writing rules.
+- `framer-site-ops`: the safe method with the Framer agent (session, branch, backup, write, read back, hand over, record), the reusable exec scripts, the API cheat sheet, the procedures used on this site, and every gotcha the record holds.
+- `azmx-site-rules`: the owner's standing rules (merging and publishing are his, template sections stay, dark heroes, no stretching, native first, references before a new section) and the Arabic writing rules.
 - [`azmx-site-release`](skills/azmx-site-release/SKILL.md): readiness, the pre-publish list, the live check, the status wording.
 
 ## Safety rails the code enforces

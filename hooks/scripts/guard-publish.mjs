@@ -130,7 +130,7 @@ try {
   deny(
     `Blocked by the azmx-site plugin: this command contains ${what}, which publishes the site. Publishing is the owner's decision. ` +
     'Allowed instead: { action: "preview" } on its own (readiness and URLs, nothing published), or a branch preview through the plugin script ' +
-    'skills/framer-site-ops/scripts/branch-preview.js, which refuses to run on main. Prepare the change, merge it to main, and ask the owner to publish from Framer.' +
+    'skills/framer-site-ops/scripts/branch-preview.js, which refuses to run on main. Prepare the change on a branch, build its preview, and leave the merge and the publish to the owner in Framer.' +
     (policy === 'allow-with-flag' ? ' (This site allows a production publish when the owner sets AZMX_SITE_ALLOW_PUBLISH=1 for the command.)' : '') +
     (site?.error ? ` (site-agent.json could not be read: ${site.error}; the strictest policy applies.)` : '')
   );

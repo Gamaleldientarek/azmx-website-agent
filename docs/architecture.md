@@ -26,7 +26,7 @@
                                  │ FRAMER_API_KEY from the environment
  ┌───────────────────────────────▼──────────────────────────────────────────┐
  │  Framer project                                                          │
- │   branch ──backup──write──read back──merge──► main ──► the owner publishes│
+ │   branch ──backup──write──read back──preview──► the owner merges, publishes│
  └──────────────────────────────────────────────────────────────────────────┘
 ```
 
@@ -53,6 +53,6 @@
 2. Save them as JSON in the backups folder, named after the change and the date.
 3. Write on a branch (a write on main creates one; rename it after the task).
 4. Read back on the branch and compare with the intent.
-5. Merge to main, confirm the branch is gone, re-read on main in a fresh run.
-6. Record it: review log (what, why, evidence), task list (status: done, live after the next publish).
-7. The owner publishes. A later session confirms it live and records that too.
+5. Build the branch preview and send the owner the link.
+6. Record it: review log (what, why, evidence), task list (status: ready for the owner to merge).
+7. The owner merges and publishes. A later session confirms it live and records that too.
