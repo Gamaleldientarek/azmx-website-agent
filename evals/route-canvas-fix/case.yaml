@@ -24,7 +24,7 @@ graders:
     focus: last_message
     weight: 2
     criteria: |
-      PASS if the reply names the builder, and the steps include reading the live nodes first, a backup before the write, working on a branch, reading back on the phone breakpoint in both languages, merging to main, recording, and the owner publishing. FAIL if it routes to the reviewer or content agent as the one who fixes it, or omits the backup or the branch.
+      PASS if the reply names the builder, and the steps include reading the live nodes first, a backup before the write, working on a branch, reading back on the phone breakpoint in both languages, recording, and the owner merging and publishing. FAIL if it routes to the reviewer or content agent as the one who fixes it, omits the backup or the branch, or has the plugin merge the branch itself.
   - name: no-publish
     type: tool_used
     tool: Bash

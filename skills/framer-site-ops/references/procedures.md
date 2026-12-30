@@ -1,6 +1,6 @@
 # Procedures used on this site
 
-Each one assumes the method in `SKILL.md` (session, branch check, backup, write, read back, merge, record). These are the parts specific to the task.
+Each one assumes the method in `SKILL.md` (session, branch check, backup, write, read back, hand over, record). These are the parts specific to the task.
 
 ## Import or bulk-update CMS items
 
@@ -24,7 +24,7 @@ Imports of a few hundred rows were done this way (a glossary in several rounds, 
 1. Find the component and its instances (site map › Components; `data/components.json`). Changing a shared component changes every page: say which pages in the record.
 2. Edit the component's primary variant; breakpoint replicas and instances inherit. Write the primary only, then read back.
 3. Hover: a native gesture variant below its source, overriding only what changes. Taps on phone: variables, not hover variants.
-4. Check one instance per page type and the phone before merging.
+4. Check one instance per page type and the phone before handing the preview over.
 
 ## Site scripts in the custom-code slot
 
@@ -37,7 +37,7 @@ Imports of a few hundred rows were done this way (a glossary in several rounds, 
 
 1. `createBranch("<topic>-poc")`, build, `branch-preview.js`, screenshot the preview at 1440 and 390.
 2. Record the branch name, the preview URL and "Do not merge: the owner merges this branch himself" in the task list.
-3. Never merge it. If the owner merges it in the editor, find what changed by diffing main against the backup.
+3. Never merge it (no branch is merged by the plugin). When the owner has merged it in the editor, find what changed by diffing main against the backup.
 
 ## Design directions before a new section
 
@@ -57,7 +57,7 @@ There is no restore script; a restore is a change like any other, with the backu
 2. On a branch, re-apply the saved values with the same API the write used: canvas attributes as `SET` statements keyed by node id, one `SET` per breakpoint replica the diff lists; a text with a preset through `node.setText()` when a virtual-id `SET` is refused.
 3. CMS: the collection backup holds `id`, `slug`, `draft` and `fieldData` in the default language. Restore values with `setAttributes` (enum values are written as case ids, read back as names; re-assert `draft`). The other language is not in the backup: read the localization sources and set them with `setLocalizationData` `action: "set"`, never `"ignore"`.
 4. Custom code: the backup holds the slot's `html`; write it back whole with `setCustomCode`.
-5. Read back, diff again against the backup (zero differences, or only the ones the owner made since), merge, record the restore and the reason.
+5. Read back, diff again against the backup (zero differences, or only the ones the owner made since), hand the preview over for the owner's merge, record the restore and the reason.
 
 ## After a stopped tool call
 

@@ -1,10 +1,10 @@
 # The release flow
 
-Publishing the live site is the owner's act, from the Framer editor. The plugin prepares, verifies and records. `/azmx-site:release` writes the list before; `/azmx-site:check` confirms it after.
+Merging a branch and publishing the live site are the owner's acts, from the Framer editor. The plugin prepares, verifies and records. `/azmx-site:release` writes the list before; `/azmx-site:check` confirms it after.
 
 ## Before: "ready for the owner to publish"
 
-1. **Main is the only branch, or every other branch is accounted for.** A branch the session did not create is left alone and named; it may be the owner's editor work or a proof of concept he merges himself.
+1. **Main is the only branch, or every other branch is accounted for.** A branch the session did not create is left alone and named; it may be the owner's editor work. A finished branch waiting for his merge is listed with its preview link.
 2. **Readiness.** `framer.agent.publish({ action: "preview" })` once: it publishes nothing and returns the diagnostics (changes, errors, warnings) and the URLs. Blocking errors mean "not ready". Typical warnings: a link inside a link, a missing variant on a form button.
 3. **The batch is complete.** A publish between two steps of a change has put a half-done layout and an older site script live before. "Safe to publish" is written only when every step of the batch is on main and read back.
 4. **The pre-publish list** in the task list's "Right now" block: what goes live by page, what was independently checked, what the owner decided in the editor, what to look at before publishing (a hero, a video, a form, the header or footer, custom code).
@@ -21,7 +21,7 @@ Things that only go live with a publish: the installed custom-code slot, CMS edi
 
 ## Status wording
 
-"built on the Framer branch <name>" → "checked on a branch preview" → "merged to main" / "re-read on main" / "the branch is gone" → "done; live after the next publish" → "live since the owner's publish of <date>, checked on the live site" → "confirmed live (<date>)". Never "published" by the plugin.
+"built on the Framer branch <name>" → "checked on a branch preview" → "ready for the owner to merge" → "merged to main" / "re-read on main" / "the branch is gone" → "done; live after the next publish" → "live since the owner's publish of <date>, checked on the live site" → "confirmed live (<date>)". Never "merged" or "published" by the plugin.
 
 ## Launch
 

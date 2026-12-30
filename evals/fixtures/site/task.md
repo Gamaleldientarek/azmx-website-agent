@@ -10,4 +10,4 @@
 - Home: service carousel shows all 10 services (done; live after the next publish).
 
 ## 4. Standing rules
-- The owner publishes. Backups first. Branch, read back, merge.
+- The owner merges and publishes. Backups first. Branch, read back, preview.

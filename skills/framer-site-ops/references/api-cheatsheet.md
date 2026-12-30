@@ -22,8 +22,8 @@ Always `-y` and, in non-interactive shells, `</dev/null`. One session per conver
 | `framer.agent.createBranch(title?)` | the new branch, now active | Framer auto-branches agent canvas writes on main when branching and auto-branching are on (it has held on this project every time; confirm with `getActiveBranch()` rather than assume). `[FRAMER_BRANCH_CHANGE]` in the output means the active branch changed. |
 | `framer.agent.renameBranch(branchId, title)` | void | Rename default adjective-noun branches after the task. |
 | `framer.agent.switchBranch(branchId)` / `joinBranch` / `leaveBranch` | void | Join before editing a branch the session did not create (`joined: false`); leave only when asked. |
-| `framer.agent.mergeBranch(targetBranchId = base)` | void, switches to the target | A branch with child branches cannot be merged; merge the children first. Confirm with `getBranches()` and a re-read on main. |
-| `framer.agent.getBranchChanges(branchId)` | `{ type, … }[]` by page, collection, component, code file, style | What a branch holds before deciding to merge it. |
+| `framer.agent.mergeBranch(targetBranchId = base)` | void, switches to the target | **Never called by the plugin: the owner merges in the editor.** A branch with child branches cannot be merged before its children. After his merge, confirm with `getBranches()` and a re-read on main. |
+| `framer.agent.getBranchChanges(branchId)` | `{ type, … }[]` by page, collection, component, code file, style | What a branch holds, for the owner to decide on its merge. |
 | `framer.agent.deleteBranch(branchId)` | void | Only on explicit request. |
 
 ## Reading

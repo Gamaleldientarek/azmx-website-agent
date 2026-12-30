@@ -10,7 +10,7 @@ Open a session (`/azmx-site:setup` or `scripts/framer-session.sh`) and read the 
 const branch = await framer.agent.getActiveBranch();
 ```
 
-Finished work belongs on main. If a branch is open, find out why before touching it: someone may be mid-task, or it may be a proof of concept the owner wants to merge himself.
+If a branch is open, find out why before touching it: someone may be mid-task, or it may be waiting for the owner's merge.
 
 ## 2. Read the live state, not the memory
 
@@ -28,21 +28,22 @@ A canvas write on main creates a branch when auto-branching is on (it has on thi
 
 Serialize the same nodes on the branch and compare with the intent: text, breakpoints (desktop, small desktop, tablet, phone), both languages. For visual changes, take screenshots with `readProject` (`type: "screenshot"`, a phone viewport of 390×844 for the phone). A branch preview lets you screenshot the real site code without touching the live site: `framer.agent.publish({ action: "preview" })` only returns readiness and a `confirmationHash`; `confirm_publish` with that hash, run on a branch, builds the preview. Use `skills/framer-site-ops/scripts/branch-preview.js`, which does both and refuses to run on main.
 
-## 6. Merge to main
+## 6. Hand over
 
-`mergeBranch("main")`, then confirm the branch has disappeared from `getBranches()`, then re-read the nodes on main in a new run. Only then is the work "done".
+Build the branch preview, send the owner the link and stop. Merging is his, in the Framer editor: never call `mergeBranch`, and don't ask him to approve a merge. If he asks for a check after merging, confirm the branch has disappeared from `getBranches()`, then re-read the nodes on main in a new run.
 
 ## 7. Record
 
 - **Review log** (`docs.review` in `site-agent.json`): a dated section at the top: what changed, why, the evidence (node ids, screenshots, counts), and what the owner must do.
-- **Task list** (`docs.tasks`): the task's status in the owner's wording: "done; live after the next publish", "merged to main", "confirmed live".
+- **Task list** (`docs.tasks`): the task's status in the owner's wording: "ready for the owner to merge", "merged to main", "done; live after the next publish", "confirmed live".
 - **Backups**: the backup file is named in the review entry.
 
-The owner publishes. A later session runs `/azmx-site:check` to confirm the change on the live site and records "confirmed live".
+The owner merges and publishes. A later session runs `/azmx-site:check` to confirm the change on the live site and records "confirmed live".
 
 ## What never happens
 
 - A production publish from a session. The hook blocks it; the plan never includes it.
+- A merge from a session. The owner merges every branch.
 - A write without a backup.
 - A section, video or asset hidden or removed without a yes.
 - A key in a file, a prompt or a log.
